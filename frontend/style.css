@@ -1,0 +1,282 @@
+:root {
+  --bg: #07090f;
+  --panel: #0f1720;
+  --accent: #00e6b8;
+  --muted: #9aa4b2;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial;
+  background: linear-gradient(180deg, #02040a 0%, #071022 100%);
+  color: #e6eef6;
+.orb.recording {
+  box-shadow: 0 0 40px rgba(0, 230, 184, 0.25);
+  animation: orb-pulse 1.6s infinite;
+}
+.orb.listening {
+  animation: orb-listen 0.9s infinite;
+}
+
+@keyframes orb-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes orb-listen {
+  0% {
+    box-shadow: 0 0 8px rgba(0, 230, 184, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(0, 230, 184, 0.24);
+  }
+  100% {
+    box-shadow: 0 0 8px rgba(0, 230, 184, 0.12);
+  }
+}
+
+.typing-indicator {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 6px 0;
+}
+.typing-indicator .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0.6;
+  animation: typing 1s infinite;
+}
+.typing-indicator .dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-indicator .dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  0% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+}
+
+/* waveform */
+#waveform {
+  width: 100%;
+  height: 64px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.analytics canvas {
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr 340px;
+  gap: 20px;
+  height: 100vh;
+  padding: 24px;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  padding: 18px;
+  border-radius: 12px;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), #007aff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #021;
+}
+.company {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+.product {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.user-card {
+  margin: 12px 0;
+}
+.user-card select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  background: #071026;
+  color: var(--muted);
+}
+
+.actions button {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #081224;
+  color: var(--accent);
+  cursor: pointer;
+}
+.notes {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.center-orb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.orb {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle at 30% 30%, #003c2f, #00121a);
+  font-size: 40px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0, 230, 184, 0.08);
+}
+.orb:active {
+  transform: scale(0.98);
+}
+.status {
+  color: var(--muted);
+}
+
+.panel {
+  background: linear-gradient(180deg, #071426 0%, #081427 100%);
+  padding: 14px;
+  border-radius: 10px;
+}
+.panel-header {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.history {
+  height: 200px;
+  overflow: auto;
+  border-radius: 6px;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.05);
+  margin-bottom: 8px;
+}
+.history .entry {
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+.history .entry.user {
+  background: linear-gradient(90deg, rgba(0, 230, 184, 0.06), transparent);
+  color: var(--accent);
+}
+.history .entry.jarvis {
+  background: rgba(255, 255, 255, 0.03);
+}
+.current {
+  padding: 8px;
+}
+.userText {
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.jarvisText {
+  font-size: 16px;
+}
+
+.playback-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+.playback-controls button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #05202a;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.rightpanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.analytics {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* small screen adjustments */
+@media (max-width: 1000px) {
+  .app-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    padding: 12px;
+  }
+  .rightpanel {
+    order: 3;
+  }
+}
+}

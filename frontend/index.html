@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JARVIS - SecuTrack</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app-grid">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">J</div>
+          <div>
+            <div class="company">SECUTRACK</div>
+            <div class="product">JARVIS</div>
+          </div>
+        </div>
+
+        <div class="user-card">
+          <label for="userSelect">Active user</label>
+          <select id="userSelect"></select>
+        </div>
+
+        <div class="actions">
+          <button id="btnSales">Sales Summary</button>
+          <button id="btnAnalytics">Business Summary</button>
+          <button id="btnUserProfile">User Profile</button>
+        </div>
+
+        <div class="notes">
+          <strong>Tip:</strong>
+          <div id="noteText">Ask about sales, comparisons, or analytics.</div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="center-orb">
+            <button id="jarvisButton" class="orb">🎙️</button>
+            <div id="waveform" aria-hidden="true"></div>
+          <div id="status" class="status">Click to talk to JARVIS</div>
+        </div>
+
+        <div class="panel conversation">
+          <div class="panel-header">Conversation</div>
+          <div id="history" class="history"></div>
+          <div id="typingIndicator" class="typing-indicator" aria-hidden="true" hidden>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="current">
+            <div id="userText" class="userText"></div>
+            <div id="jarvisText" class="jarvisText"></div>
+          </div>
+
+          <div class="playback-controls">
+            <button id="playButton" disabled>Play</button>
+            <button id="stopButton" disabled>Stop</button>
+            <audio id="ttsPlayer" controls hidden></audio>
+          </div>
+        </div>
+      </main>
+
+      <aside class="rightpanel">
+        <div class="panel">
+          <div class="panel-header">Analytics</div>
+          <div id="analytics" class="analytics">No data yet.</div>
+          <canvas id="analyticsChart" style="width:100%;height:180px;margin-top:10px"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">Mock Endpoints</div>
+          <ul>
+            <li>/mock/sales/summary</li>
+            <li>/mock/analytics/business-summary</li>
+            <li>/mock/users/{user_id}/profile</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Chart.js -->
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    </div>
+
+
+    <div
+      id="page-log"
+      style="
+        position: fixed;
+        right: 12px;
+        bottom: 12px;
+        background: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        padding: 8px;
+        border-radius: 6px;
+        font-family: monospace;
+        font-size: 12px;
+        max-width: 320px;
+        max-height: 180px;
+        overflow: auto;
+        z-index: 9999;
+      "
+    >
+      <div style="font-weight: bold; margin-bottom: 4px">JARVIS Log</div>
+      <div id="page-log-entries"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
